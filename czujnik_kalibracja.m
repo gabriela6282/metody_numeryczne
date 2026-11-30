@@ -20,16 +20,18 @@ T_max = czulosc_max*U_max - offset_min;
 T_min = czulosc_min*U_min - offset_max;
 t = max(T_max, T_min)
 
-%dzielimy parametry max i min na kilka mniejszych części i liczymy 
-%ten wzór dla każdego z nich 
-for i = 1:100
-    T_max = czulosc_max*U_max - offset_min;
-    T_min = czulosc_min*U_min - offset_max;
-    t = max(T_max, T_min);
-end
+%błędy 
+blad = (T_max-T_min)/2;
 
-%zmieniamy tylko jeden parametr i dla każdego z nich liczymy osobno 
-%patrzymy 
+%wpływ każdego parametru osobno 
+%zmieniamy tylko jeden parametr w równaniu 
+T_U       = czulosc*U_max - offset;        
+T_czulosc = czulosc_max*U - offset;        
+T_offset  = czulosc*U - offset_min; 
+
+wplyw_U       = T_U - T;
+wplyw_czulosc = T_czulosc - T;
+wplyw_offset  = T_offset - T;
 
 
 
