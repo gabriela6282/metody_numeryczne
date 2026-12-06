@@ -63,10 +63,43 @@ for k = 1:M
 end
 f_spl_f = (a + b)/2;
 
-%można dodać jeszcze bisekcję dla wersji logarytmicznej 
+%bisekcja dla wielomianu, oś log10(f)
+a = log10(1); b = log10(5);
+for k = 1:M
+    c = (a+b)/2;
+    fa = polyval(p_log, a) - Hcel;
+    fc = polyval(p_log, c) - Hcel;
+    if fa*fc <= 0
+        b = c;
+    else
+        a = c;
+    end
+end
+f_wiel_log = 10^((a+b)/2);
+
+%bisekcja dla splajnu, oś log10(f)
+a = log10(1); b = log10(5);
+for k = 1:M
+    c = (a+b)/2;
+    fa = spline(f_log, H, a) - Hcel;
+    fc = spline(f_log, H, c) - Hcel;
+    if fa*fc <= 0
+        b = c;
+    else
+        a = c;
+    end
+end
+f_spl_log = 10^((a+b)/2);
+
+
 
 %wyniki 
-wyniki = [f_wiel_f, f_spl_f]
+wyniki = [f_wiel_f, f_spl_f, f_wiel_log, f_spl_log]
+
+%błąd bezwzględny [kHz]
+blad_abs = abs(wyniki - f_cel)
+%błąd względny [%]
+blad_wzg = abs(wyniki - f_cel) / f_cel * 100
 
 %wykresy 
 figure(1);
@@ -75,5 +108,35 @@ subplot(2,2,1);
 plot(f, H, 'ko', s1, wiel_f, 'b-');
 hold on; grid on;
 plot(f_cel, Hcel, 'rx');
+plot(f_wiel_f, Hcel, 'g*');
 xlabel('f [kHz]'); ylabel('|H|');
 title('Wielomian, oś: f');
+
+subplot(2,2,2);
+plot(f, H, 'ko', s1, spline_f, 'b-');
+hold on; grid on;
+plot(f_cel, Hcel, 'rx');
+plot(f_spl_f, Hcel, 'g*');
+xlabel('f [kHz]'); ylabel('|H|');
+title('Splajn, oś: f');
+
+subplot(2,2,3);
+plot(f_log, H, 'ko', s2, wiel_log, 'b-');
+hold on; grid on;
+plot(log10(f_cel), Hcel, 'rx');
+plot(log10(f_wiel_log), Hcel, 'g*');
+xlabel('log_{10}(f)'); ylabel('|H|');
+title('Wielomian, oś: log10(f)');
+
+subplot(2,2,4);
+plot(f_log, H, 'ko', s2, spline_log, 'b-');
+hold on; grid on;
+plot(log10(f_cel), Hcel, 'rx');
+plot(log10(f_spl_log), Hcel, 'g*');
+xlabel('log_{10}(f)'); ylabel('|H|');
+title('Splajn, oś: log10(f)');
+
+%tabelka do sprawozdania 
+metoda = {'wielomian, f'; 'splajn, f'; 'wielomian, log10(f)'; 'splajn, log10(f)'};
+tabela = table(metoda, wyniki', blad_abs', blad_wzg', ...
+    'VariableNames', {'Metoda', 'f_znal_kHz', 'Blad_abs_kHz', 'Blad_wzg_proc'})

@@ -2,7 +2,7 @@
 %porównac iteracyjną metodę Newtona dla równania nieliniowego z bisekcją 
 %opisać ograniczenia modelu 
 
-Is = 1e-14; VT = 25.85; VCC = 5; RC = 1000; 
+Is = 1e-14; VT = 0.02585; VCC = 5; RC = 1000; 
 VBE = 0.68;
 
 %pomijamy prąd bazy
@@ -44,7 +44,24 @@ V_newton = VN(N)
 V_bisekcja = VB(M)
 Ic_B = (VCC - V_newton)/RC
 
-%błędy 
-errN = abs(VN - V_bisekcja);
-errB = abs(VB - V_bisekcja);
+%rozwiązanie odniesienia: Newton z dużą liczbą iteracji
+V = 0.7;
+for k = 1:50
+    fV  = Is*exp(V/VT) - (VCC - V)/RC;
+    dfV = Is/VT*exp(V/VT) + 1/RC;
+    V = V - fV/dfV;
+end
+V_ref = V;
+%błędy
+errN = abs(VN - V_ref);
+errB = abs(VB - V_ref);
+%wykres z
+figure(1);
+plot(1:N, log10(max(errN, 1e-16)), 'bo-');
+hold on; grid on;
+plot(1:M, log10(max(errB, 1e-16)), 'rs-');
+xlabel('numer iteracji'); ylabel('log_{10}(błąd) [V]');
+legend('Newton', 'bisekcja');
+title('Zbieżność metod');
+
 
