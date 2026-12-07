@@ -14,12 +14,13 @@ offset_max = 20.5;
 U_min = 1.5 - 0.005;
 U_max = 1.5 + 0.005;
 
-%nominalna temperatura
+%temperatura dla wartości podanych w zadaniu
 T = czulosc*U - offset
 
 %skrajny zakres wyniku (najgorszy przypadek)
 %offset jest odejmowany, więc dla T_max bierzemy offset_min
 T_max = czulosc_max*U_max - offset_min
+%najmniejsza czułość i napięcie i największy odejmowany offset 
 T_min = czulosc_min*U_min - offset_max
 
 %błędy
@@ -35,14 +36,13 @@ wplyw_U       = T_U - T;
 wplyw_czulosc = T_czulosc - T;
 wplyw_offset  = T_offset - T;
 
-%zestawienie: kolejno U, czułość, offset
+%porównanie udziału parametrów w wyniku 
 wplywy = [wplyw_U, wplyw_czulosc, wplyw_offset]
 udzial = wplywy/sum(wplywy)*100       %udział w sumie wpływów [%]
 
-%wykres wpływu parametrów
-figure(1);
-bar(wplywy);
-grid on;
-set(gca, 'XTickLabel', {'U', 'czułość', 'offset'});
-ylabel('wpływ na T [°C]');
-title('Wpływ pojedynczych parametrów na temperaturę');
+%tabela wpływu parametrów
+parametr   = {'Napięcie U'; 'Czułość S'; 'Offset T_0'};
+tolerancja = {'±0.005 V'; '±1 °C/V'; '±0.5 °C'};
+T_zm = [T_U; T_czulosc; T_offset];     %temperatura po zmianie jednego parametru
+tabela = table(parametr, tolerancja, T_zm, wplywy', udzial', ...
+    'VariableNames', {'Parametr', 'Tolerancja', 'T_C', 'dT_C', 'Udzial_proc'})

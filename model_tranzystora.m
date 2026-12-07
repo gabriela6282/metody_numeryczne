@@ -66,4 +66,14 @@ xlabel('numer iteracji'); ylabel('log_{10}(błąd) [V]');
 legend('Newton', 'bisekcja');
 title('Zbieżność metod');
 
+%tabelka do sprawozdania 
+
+%tabelka do sprawozdania
+nr = [1; 2; 3; 4; 5; 8];     %iteracje dla obu metod
+tab1 = table(nr, VN(nr)', errN(nr)', VB(nr)', errB(nr)', ...
+    'VariableNames', {'nr', 'V_Newton', 'Blad_Newton', 'V_bisekcja', 'Blad_bisekcja'});
+
+format long
+tab1
+
 
