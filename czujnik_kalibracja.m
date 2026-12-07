@@ -1,3 +1,5 @@
+clc; clear; close all
+
 %analiza niepewności kalibracji: T = czulosc*U - offset
 U = 1.5;          %błąd pomiaru +/- 5mV
 czulosc = 100;    %współczynnik czułości +/- 1 C/V

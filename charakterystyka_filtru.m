@@ -1,3 +1,5 @@
+clc; clear; close all;
+
 %usuwamy szukany punkt z danych 
 f = [0.1 0.2 0.5 1 5 10];
 H = [0.999 0.996 0.970 0.894 0.371 0.196];

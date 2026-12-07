@@ -1,3 +1,5 @@
+clc; clear; close all;
+
 %model uproszczony punktu pracy tranzystora
 %porównac iteracyjną metodę Newtona dla równania nieliniowego z bisekcją 
 %opisać ograniczenia modelu 
